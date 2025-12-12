@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ASSTU COLLECTION — Minimal Tailor</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ---------- Brand / Variables ---------- */
+  :root{
+    --bg:#ffffff;
+    --muted:#6b7280;
+    --accent:#0f1724;
+    --accent-2:#1f2937;
+    --soft:#f6f7f9;
+    --glass: rgba(255,255,255,0.6);
+    --radius:14px;
+    --shadow: 0 8px 30px rgba(15,23,36,0.08);
+    --accent-contrast: #ffffff;
+    --accent-cta: #0b5cff;
+  }
+
+  /* ---------- Basic reset ---------- */
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    background: linear-gradient(180deg,var(--soft),#fff);
+    color:var(--accent-2);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.45;
+  }
+
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%;height:auto}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;
+    left:0;right:0;top:0;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 26px;
+    backdrop-filter: blur(8px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.6));
+    box-shadow: 0 2px 8px rgba(15,23,36,0.06);
+    z-index:1000;
+  }
+  .brand{
+    display:flex;gap:12px;align-items:center;
+  }
+  .logo {
+    width:44px;height:44px;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:10px;
+    background: linear-gradient(135deg, #ffffff, #f3f4f6);
+    box-shadow: 0 6px 20px rgba(15,23,36,0.06);
+    border:1px solid rgba(15,23,36,0.04);
+  }
+  .brand h1{font-size:1rem;margin:0;color:var(--accent);font-weight:600}
+  .brand p{font-size:0.75rem;margin:0;color:var(--muted);opacity:0.9}
+
+  .nav-links{display:flex;gap:18px;align-items:center}
+  .nav-links a{font-weight:500;color:var(--muted);padding:8px 10px;border-radius:8px;transition:all .18s}
+  .nav-links a:hover, .nav-links a:focus{color:var(--accent);background:rgba(15,23,36,0.02)}
+
+  .cta {
+    padding:9px 14px;border-radius:10px;
+    background:var(--accent);color:var(--accent-contrast);font-weight:600;
+    box-shadow: 0 6px 18px rgba(11,92,255,0.08);
+  }
+  .cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(11,92,255,0.12)}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    min-height:85vh;
+    display:grid;place-items:center;
+    padding:120px 20px 80px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-inner{
+    width:min(1100px,94%);
+    display:grid;
+    grid-template-columns: 1fr 420px;
+    gap:40px;
+    align-items:center;
+  }
+
+  .hero-card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,250,250,0.8));
+    border-radius: var(--radius);
+    padding:36px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(15,23,36,0.04);
+    animation: fadeUp .7s ease both;
+  }
+  .hero-card h2{font-size:2rem;margin:0 0 8px;color:var(--accent)}
+  .hero-card p{color:var(--muted);margin-bottom:18px}
+
+  .hero-side{
+    height:420px;border-radius:14px;overflow:hidden;position:relative;
+    box-shadow: 0 18px 50px rgba(31,41,55,0.06);
+  }
+  .hero-side img{width:100%;height:100%;object-fit:cover;display:block}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  /* ---------- Gallery Carousel ---------- */
+  .carousel{
+    position:relative;
+    margin-top:28px;
+    border-radius:12px;
+    overflow:hidden;
+    width:100%;
+    background: #fff;
+  }
+  .carousel-track{
+    display:flex;
+    gap:16px;
+    transition: transform .45s cubic-bezier(.22,.9,.35,1);
+    padding:22px;
+    align-items:center;
+    will-change: transform;
+  }
+  .card{
+    min-width:260px;
+    max-width:100%;
+    flex-shrink:0;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow: 0 8px 30px rgba(2,6,23,0.06);
+    background:#fff;
+    border:1px solid rgba(15,23,36,0.03);
+  }
+  .card img{height:200px;width:100%;object-fit:cover;display:block}
+  .card .meta{padding:14px}
+  .card h3{margin:0 0 6px;font-size:1.05rem;color:var(--accent)}
+  .card p{margin:0;color:var(--muted);font-size:0.95rem}
+
+  .carousel-controls{
+    position:absolute;right:12px;top:12px;display:flex;gap:8px;
+  }
+  .btn-ghost{
+    background: rgba(255,255,255,0.9);
+    border:1px solid rgba(15,23,36,0.06);
+    padding:8px;border-radius:10px;cursor:pointer;
+  }
+
+  /* ---------- WhatsApp Floating Button ---------- */
+  .whatsapp {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 999;
+  }
+
+  .wa-btn {
+    background-color: #25d366;
+    border: none;
+    border-radius: 50%;
+    padding: 16px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: float 2.5s ease-in-out infinite;
+    position: relative;
+    transition: transform 0.2s;
+  }
+
+  .wa-btn:hover { transform: scale(1.1); }
+
+  .wa-btn::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: rgba(37, 211, 102, 0.4);
+    animation: pulse 2s infinite;
+    top: 0; left: 0;
+    z-index: -1;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.4); opacity: 0; }
+    100% { transform: scale(1); opacity: 0.6; }
+  }
+
+  /* ---------- Sections ---------- */
+  section {padding:80px 20px}
+  .container{max-width:1100px;margin:0 auto}
+
+  /* Responsive fixes */
+  @media (max-width:980px){
+    .hero-inner{grid-template-columns:1fr}
+    .about-grid{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .card{min-width:220px}
+  }
+  @media (max-width:520px){
+    nav{padding:12px}
+    .hero-card{padding:20px}
+    .hero-side{height:260px}
+    .card{min-width:180px}
+  }
+</style>
+</head>
+<body>
+<script>
+  const SITE = {
+    WHATSAPP_NUMBER: "2348064153845",
+    BUSINESS_EMAIL: "sulaimanaishausman2@gmail.com"
+  };
+</script>
+
+<nav role="navigation" aria-label="Main navigation">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="28" height="28" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="logoTitle">
+        <title id="logoTitle">ASSTU</title>
+        <rect x="2" y="2" width="60" height="60" rx="10" fill="#ffffff" stroke="rgba(15,23,36,0.04)"/>
+        <path d="M18 40 L28 20 L46 44" stroke="#0f1724" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div>
+      <h1>ASSTU</h1>
+      <p>Minimal Tailor</p>
+    </div>
+  </div>
+
+  <div class="nav-links" aria-hidden="false">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+    <a class="cta" href="#contact">Book Appointment</a>
+  </div>
+</nav>
+
+<header id="home" class="hero" aria-labelledby="heroTitle">
+  <div class="hero-inner container">
+    <div class="hero-card">
+      <h2 id="heroTitle">ASSTU COLLECTION</h2>
+      <p class="muted">Professional tailoring & bespoke garments — clean lines, precise fit. Minimal, modern, and built to last. We also offer a curated selection of fashion items, including caps, dresses, and accessories to complement your style.</p>
+      <p class="muted"><strong>Brand kit:</strong> Navy accent, clean white, subtle shadows — designed for a refined tailor studio.</p>
+      <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap">
+        <a class="cta" href="#contact">Book a Fitting</a>
+        <a class="wa-label" href="#" id="whatsDirect">Message on WhatsApp</a>
+      </div>
+      <div style="margin-top:18px;color:var(--muted);font-size:0.95rem">
+        <strong>Studio:</strong> Custom fittings, alterations, bridal & corporate wear.
+      </div>
+    </div>
+
+    <div class="hero-side" aria-hidden="true">
+      <img src="https://cdn.pixabay.com/photo/2016/03/01/04/44/sewing-1229709_1280.jpg" alt="Tailoring workspace">
+    </div>
+
+    <!-- Gallery Carousel -->
+    <div class="carousel" style="grid-column:1/-1;margin-top:22px;">
+      <div class="carousel-track" id="carouselTrack" tabindex="0">
+        <div class="card">
+          <img src="image/image1.jpg" alt="Design 1">
+          <div class="meta"><h3>Elegant Dress</h3><p class="muted">Soft silhouette & premium fabric.</p></div>
+        </div>
+        <div class="card">
+          <img src="https://media.istockphoto.com/id/1139905448/photo/the-young-tailor-working-near-the-sewing-machine.webp?s=612x612&w=is&k=20&c=yqKOiJt-AdoT8F_qA3FoNen5azPvLCjg4WR7EoeufEU=" alt="Design 2">
+          <div class="meta"><h3>Craftsmanship</h3><p class="muted">Attention to detail & fit.</p></div>
+        </div>
+        <div class="card">
+          <img src="https://cdn.pixabay.com/photo/2024/08/03/20/18/ai-generated-8942999_1280.jpg" alt="Design 3">
+          <div class="meta"><h3>Contemporary</h3><p class="muted">Modern textures & finishes.</p></div>
+        </div>
+        <div class="card">
+          <img src="image/image2.jpg" alt="Design 4">
+          <div class="meta"><h3>Bespoke</h3><p class="muted">Tailored to you.</p></div>
+        </div>
+      </div>
+
+      <div class="carousel-controls" aria-hidden="true">
+        <button class="btn-ghost" id="prevBtn" aria-label="Previous">&larr;</button>
+        <button class="btn-ghost" id="nextBtn" aria-label="Next">&rarr;</button>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- ABOUT -->
+<section id="about" class="container" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle">About ASSTU</h2>
+  <div class="about-grid" style="margin-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:20px">
+    <div class="about-card">
+      <p class="muted">ASSTU Collection is a minimal tailor studio focused on clean, precise garments and excellent service. We combine modern design and traditional tailoring skills to create pieces that last.</p>
+      <ul style="margin-top:12px;color:var(--muted);list-style:disc;padding-left:18px">
+        <li>Fittings & alterations</li>
+        <li>Bridal & special events</li>
+        <li>Corporate uniforms & bespoke wear</li>
+      </ul>
+    </div>
+    <aside style="display:flex;flex-direction:column;gap:10px">
+      <div style="background:#fff;padding:18px;border-radius:12px;border:1px solid rgba(15,23,36,0.03);box-shadow:var(--shadow)">
+        <strong style="display:block;color:var(--accent)">Studio Hours</strong>
+        <span class="muted">Mon - Sat: 9:00 — 18:00</span>
+      </div>
+      <div style="background:#fff;padding:18px;border-radius:12px;border:1px solid rgba(15,23,36,0.03);box-shadow:var(--shadow)">
+        <strong style="display:block;color:var(--accent)">Location</strong>
+        <span class="muted">City center — Appointment only</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="container" aria-labelledby="galleryTitle">
+  <h2 id="galleryTitle">Gallery</h2>
+  <div style="margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px">
+    <img src="image/image1.jpg" alt="Design 1">
+    <img src="image/image2.jpg" alt="Design 2">
+    <img src="image/image4.jpg" alt="Design 3">
+  </div>
+</section>
+
+<!-- CONTACT / BOOKING -->
+<section id="contact" class="container" aria-labelledby="contactTitle">
+  <h2 id="contactTitle">Contact & Book</h2>
+  <p class="muted" style="text-align:center">Book an appointment for fitting or inquiry. Submissions create a WhatsApp message (or email fallback) and are stored locally for easy access.</p>
+
+  <form class="contact" id="bookingForm" onsubmit="return handleBooking(event)" aria-label="Book an appointment">
+    <div class="row" style="display:flex;gap:12px;flex-wrap:wrap">
+      <div class="col" style="flex:1">
+        <label for="fullName">Full name</label>
+        <input id="fullName" name="fullName" required placeholder="Your full name" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc">
+      </div>
+      <div class="col" style="flex:1">
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" required placeholder="+2348123456789" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc">
+      </div>
+    </div>
+
+    <div class="row" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+      <div class="col" style="flex:1">
+        <label for="service">Service</label>
+        <select id="service" name="service" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc">
+          <option value="Fitting">Fitting / Alteration</option>
+          <option value="Bespoke">Bespoke Design</option>
+          <option value="Bridal">Bridal Wear</option>
+        </select>
+      </div>
+      <div class="col" style="flex:1">
+        <label for="date">Preferred Date</label>
+        <input id="date" name="date" type="date" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc">
+      </div>
+    </div>
+
+    <label for="notes" style="margin-top:12px;display:block">Notes (measurements, fabrics, etc.)</label>
+    <textarea id="notes" name="notes" rows="4" placeholder="Tell us more..." style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc"></textarea>
+
+    <div class="flex-between" style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+      <small class="muted">We will reply via WhatsApp after confirmation.</small>
+      <div style="display:flex;gap:10px">
+        <button type="button" onclick="saveDraft()" style="background:#fff;border:1px solid rgba(15,23,36,0.06);padding:10px 12px;border-radius:10px">Save Draft</button>
+        <button type="submit" class="cta">Send Request</button>
+      </div>
+    </div>
+  </form>
+
+  <div id="savedList" style="max-width:700px;margin:18px auto"></div>
+</section>
+
+<footer style="text-align:center;padding:20px 0;color:var(--muted);background:var(--soft)">
+&copy; <span id="year"></span> ASSTU Collection. All Rights Reserved.
+</footer>
+
+<!-- Floating WhatsApp -->
+<div class="whatsapp" aria-hidden="false">
+  <button class="wa-btn" id="openWhats" title="WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M20 14.5C19.5 14.1 18.9 13.9 18.4 13.8C18.1 13.7 17.7 13.8 17.5 14C17 14.3 16.2 14.9 15.8 15.2C12.7 13 10.9 11.2 8.8 8.1C9.1 7.7 9.7 6.9 10 6.5C10.2 6.3 10.3 5.9 10.2 5.6C10.1 5.1 9.9 4.5 9.4 3.9C9 3.5 8.6 3.4 8.3 3.3 7.8 3.2 7.3 3.2 6.8 3.2 6.4 3.2 6 3.3 5.7 3.5 5 3.9 4.5 4.8 4.4 6.2 4 11.6 8.4 16.6 13.2 19.1 14.6 19.8 15 20 15.4 20 16 20 18.2 20 19 18.4 19 15.5 19 14.8" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg>
+  </button>
+  <a href="#" id="waLabel" class="wa-label" style="display:none">Message us</a>
+</div>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// WhatsApp
+function openWhatsApp(phone, text){
+  if(!phone || phone === "PHONE_WHATSAPP"){ alert("Please configure WhatsApp number."); return; }
+  window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(text||""), "_blank");
+}
+document.getElementById('openWhats').addEventListener('click', ()=>openWhatsApp(SITE.WHATSAPP_NUMBER,"Hello ASSTU — I would like to enquire about a booking."));
+document.getElementById('waLabel').addEventListener('click',(e)=>{ e.preventDefault(); openWhatsApp(SITE.WHATSAPP_NUMBER,"Hello ASSTU — I would like to enquire about a booking."); });
+if(SITE.WHATSAPP_NUMBER && SITE.WHATSAPP_NUMBER !== "PHONE_WHATSAPP"){
+  document.querySelector('.wa-label').style.display = 'inline-block';
+  document.getElementById('waLabel').textContent = "Message us on WhatsApp";
+}
+
+// Carousel
+const track = document.getElementById('carouselTrack');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+let index = 0;
+function getCardWidth() {
+  const gap=16; const w=window.innerWidth; return w<520?200+gap:w<980?240+gap:260+gap;
+}
+function updateCarousel(){ track.style.transform=`translateX(${-index*getCardWidth()}px)`; }
+window.addEventListener('resize', updateCarousel);
+nextBtn.addEventListener('click', ()=>{ index=Math.min(index+1,track.children.length-1); updateCarousel(); });
+prevBtn.addEventListener('click', ()=>{ index=Math.max(index-1,0); updateCarousel(); });
+track.addEventListener('keydown',e=>{ if(e.key==="ArrowRight")nextBtn.click(); if(e.key==="ArrowLeft")prevBtn.click(); });
+(function enableDrag(){
+  let startX=0, dragging=false;
+  track.addEventListener('pointerdown',e=>{ dragging=true; startX=e.clientX; track.style.transition='none'; track.setPointerCapture(e.pointerId); });
+  track.addEventListener('pointermove',e=>{ if(!dragging) return; const dx=e.clientX-startX; track.style.transform=`translateX(${-index*getCardWidth()+dx}px)`; });
+  track.addEventListener('pointerup',e=>{ dragging=false; track.style.transition='transform .45s cubic-bezier(.22,.9,.35,1)'; const dx=e.clientX-startX; if(dx<-getCardWidth()/4) index=Math.min(index+1,track.children.length-1); if(dx>getCardWidth()/4) index=Math.max(index-1,0); updateCarousel(); });
+})();
+setInterval(()=>{ index=(index+1)%track.children.length; updateCarousel(); },5000);
+updateCarousel();
+
+// Booking form & drafts
+const form = document.getElementById('bookingForm'); 
+const SAVES_KEY="asstu_bookings_v1";
+function getSaved(){ try{return JSON.parse(localStorage.getItem(SAVES_KEY)||"[]"); }catch(e){return [];} }
+function setSaved(arr){ localStorage.setItem(SAVES_KEY,JSON.stringify(arr)); renderSaves(); }
+function saveDraft(){ const data={name:form.fullName.value||"", phone:form.phone.value||"", service:form.service.value||"", date:form.date.value||"", notes:form.notes.value||"", savedAt:new Date().toISOString()}; const arr=getSaved(); arr.unshift(data); setSaved(arr.slice(0,8)); alert("Draft saved locally."); }
+function renderSaves(){ const container=document.getElementById('savedList'); const arr=getSaved(); if(!arr.length){ container.innerHTML=""; return; } container.innerHTML="<strong>Saved drafts</strong>"; arr.forEach((d,i)=>{ const el=document.createElement('div'); el.style.padding="10px"; el.style.border="1px solid rgba(15,23,36,0.03)"; el.style.borderRadius="10px"; el.style.marginTop="8px"; el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center">
+    <div><div style="font-weight:600">${escapeHtml(d.name||"—")}</div><div style="font-size:0.9rem;color:var(--muted)">${escapeHtml(d.service)} • ${escapeHtml(d.date)}</div></div>
+    <div style="display:flex;gap:8px">
+      <button onclick='loadDraft(${i})' style="background:#fff;border:1px solid rgba(15,23,36,0.06);padding:8px;border-radius:8px">Load</button>
+      <button onclick='removeDraft(${i})' style="background:#fff;border:1px solid rgba(255,80,80,0.06);padding:8px;border-radius:8px">Delete</button>
+    </div>
+  </div>`; container.appendChild(el); }); }
+function loadDraft(i){ const arr=getSaved(); if(!arr[i]) return; Object.keys(arr[i]).forEach(k=>{ if(form[k]) form[k].value=arr[i][k]||"" }); window.scrollTo({top: document.getElementById('contact').offsetTop-60, behavior:'smooth'}); }
+function removeDraft(i){ const arr=getSaved(); arr.splice(i,1); setSaved(arr); }
+function handleBooking(e){ e.preventDefault(); const payload={name:form.fullName.value.trim(), phone:form.phone.value.trim(), service:form.service.value, date:form.date.value, notes:form.notes.value.trim()}; if(!payload.name||!payload.phone){ alert("Please provide your name and phone."); return false; } const arr=getSaved(); arr.unshift({...payload,sentAt:new Date().toISOString()}); setSaved(arr.slice(0,12)); const msg=`ASSTU Booking\nName: ${payload.name}\nPhone: ${payload.phone}\nService: ${payload.service}\nDate: ${payload.date}\nNotes: ${payload.notes}`; if(SITE.WHATSAPP_NUMBER && SITE.WHATSAPP_NUMBER!=="PHONE_WHATSAPP"){ openWhatsApp(SITE.WHATSAPP_NUMBER,msg); }else{ const email=SITE.BUSINESS_EMAIL||"BUSINESS_EMAIL@example.com"; const subject=encodeURIComponent("ASSTU Booking Request — "+payload.name); const body=encodeURIComponent(msg); window.location.href=`mailto:${email}?subject=${subject}&body=${body}`; } alert("Booking has been sent! We will get back to you shortly."); 
+form.reset(); return false; }
+
+function escapeHtml(str){ 
+  return str.replace(/[&<>"']/g, function(m){ 
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; 
+  }); 
+}
+
+renderSaves();
+</script>
+</body>
+</html>
