@@ -6,9 +6,9 @@ ASSTU Collection is a clean, minimal website for a tailor studio. Book fittings,
 **Live:** https://asstunmama-collection.vercel.app
 
 ## 📸 Screenshots
-![Home](image/image1.jpg)
-![Design](image/image2.jpg)
-![Gallery](image/image4.jpg)
+![Home](image1.jpg)
+![Design](image2.jpg)
+![Gallery](image4.jpg)
 
 ## ✨ Features
 - **Hero + Gallery:** Clean minimal design, carousel gallery
